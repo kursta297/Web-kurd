@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KURD.WEB</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* پێناسە گشتییەکان و ڕەنگەکان */
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #161b26;
+            --text-color: #ffffff;
+            --text-muted: #94a3b8;
+            --accent-color: #38bdf8;
+            --tiktok-color: #ff007f;
+            --tiktok-cyan: #00f2fe;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-family);
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* هێدەر */
+        header {
+            background-color: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+        }
+
+        #lang-btn {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        #lang-btn:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            border-color: var(--text-color);
+        }
+
+        /* بەشی سەرەکی */
+        main {
+            max-width: 1200px;
+            margin: 120px auto 60px auto;
+            padding: 0 20px;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 60px 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-section h1 {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        .hero-section p {
+            color: var(--text-muted);
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        /* بەتنی تیکتۆکی ناوازە و نیۆن */
+        .tiktok-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #000000;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: -3px 0 0 var(--tiktok-cyan), 3px 0 0 var(--tiktok-color);
+        }
+
+        .tiktok-button i {
+            font-size: 22px;
+        }
+
+        .tiktok-button:hover {
+            transform: translateY(-3px);
+            box-shadow: -5px 0 15px var(--tiktok-cyan), 5px 0 15px var(--tiktok-color);
+        }
+
+        /* بەشی خزمەتگوزارییەکان */
+        .services-section {
+            margin-top: 80px;
+        }
+
+        .services-section h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.2);
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* فوتەر */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+        }
+
+        /* ڕێکخستنی مۆبایل */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 32px;
+            }
+            .hero-section p {
+                font-size: 16px;
+            }
+            .tiktok-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">KURD.WEB</div>
+            <button id="lang-btn" onclick="toggleLanguage()">English</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <h1 id="hero-title">داهاتووی دیجیتاڵیتان لەگەڵ ئێمە بنیاد بنێن</h1>
+            <p id="hero-desc">ئێمە لێرەین بۆ دروستکردنی وێبسایتی پێشکەوتوو، خێرا و مۆدێرن کە گوزارشت لە بیرۆکە و بزنسەکەتان دەکات بە بەرزترین کوالێتی.</p>
+            
+            <a href="https://www.tiktok.com/@kurd.web2?_r=1&_t=ZS-97g4Wf9Hgd6" target="_blank" class="tiktok-button">
+                <i class="fab fa-tiktok"></i>
+                <span id="tiktok-text">فۆڵۆمان بکە لە تیکتۆک</span>
+            </a>
+        </section>
+
+        <section class="services-section">
+            <h2 id="services-title">خزمەتگوزارییەکانمان</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3 id="srv-1-title">گەشەپێدانی وێب</h3>
+                    <p id="srv-1-desc">دروستکردنی وێبسایتی داینامیکی و جێگیر بە نوێترین تەکنەلۆژیاکانی جیهان.</p>
+                </div>
+                <div class="service-card">
+                    <h3 id="srv-2-title">دیزاینی ناوازە</h3>
+                    <p id="srv-2-desc">ڕووکاری بەکارهێنەری مۆدێرن کە تەواو گونجاوە بۆ شاشەی مۆبایل و کۆمپیوتەر.</p>
+                </div>
+                <div class="service-card">
+                    <h3 id="srv-3-title">باشترکردنی خێرایی</h3>
+                    <p id="srv-3-desc">پێشخستنی کۆدەکان بۆ بەدەستهێنانی خێراترین کاتی باربوونی لاپەڕەکان.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 KURD.WEB. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // داتای زمانەکان بۆ ناوەڕۆکی لاپەڕەکە
+        const translations = {
+            ku: {
+                dir: "rtl",
+                langBtn: "English",
+                heroTitle: "داهاتووی دیجیتاڵیتان لەگەڵ ئێمە بنیاد بنێن",
+                heroDesc: "ئێمە لێرەین بۆ دروستکردنی وێبسایتی پێشکەوتوو، خێرا و مۆدێرن کە گوزارشت لە بیرۆکە و بزنسەکەتان دەکات بە بەرزترین کوالێتی.",
+                tiktokText: "فۆڵۆمان بکە لە تیکتۆک",
+                servicesTitle: "خزمەتگوزارییەکانمان",
+                srv1Title: "گەشەپێدانی وێب",
+                srv1Desc: "دروستکردنی وێبسایتی داینامیکی و جێگیر بە نوێترین تەکنەلۆژیاکانی جیهان.",
+                srv2Title: "دیزاینی ناوازە",
+                srv2Desc: "ڕووکاری بەکارهێنەری مۆدێرن کە تەواو گونجاوە بۆ شاشەی مۆبایل و کۆمپیوتەر.",
+                srv3Title: "باشترکردنی خێرایی",
+                srv3Desc: "پێشخستنی کۆدەکان بۆ بەدەستهێنانی خێراترین کاتی باربوونی لاپەڕەکان."
+            },
+            en: {
+                dir: "ltr",
+                langBtn: "کوردی",
+                heroTitle: "Build Your Digital Future With Us",
+                heroDesc: "We are here to create advanced, fast, and modern websites that represent your ideas and business with the highest quality.",
+                tiktokText: "Follow us on TikTok",
+                servicesTitle: "Our Services",
+                srv1Title: "Web Development",
+                srv1Desc: "Building dynamic and static websites using the latest world-class technologies.",
+                srv2Title: "Premium Design",
+                srv2Desc: "Modern user interfaces fully responsive for mobile and desktop screens.",
+                srv3Title: "Speed Optimization",
+                srv3Desc: "Optimizing code to achieve the fastest page loading times."
+            }
+        };
+
+        // زمانی سەرەتایی
+        let currentLang = "ku";
+
+        function toggleLanguage() {
+            // گۆڕینی زمان لە نێوان کوردی و ئینگلیزی
+            currentLang = currentLang === "ku" ? "en" : "ku";
+            
+            const langData = translations[currentLang];
+            
+            // ئەپدێتکردنی ئاڕاستە و زمانی دۆکیۆمێنت
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = langData.dir;
+            
+            // ئەپدێتکردنی دەقەکان بەپێی ئایدییەکان
+            document.getElementById("lang-btn").innerText = langData.langBtn;
+            document.getElementById("hero-title").innerText = langData.heroTitle;
+            document.getElementById("hero-desc").innerText = langData.heroDesc;
+            document.getElementById("tiktok-text").innerText = langData.tiktokText;
+            document.getElementById("services-title").innerText = langData.servicesTitle;
+            
+            document.getElementById("srv-1-title").innerText = langData.srv1Title;
+            document.getElementById("srv-1-desc").innerText = langData.srv1Desc;
+            
+            document.getElementById("srv-2-title").innerText = langData.srv2Title;
+            document.getElementById("srv-2-desc").innerText = langData.srv2Desc;
+            
+            document.getElementById("srv-3-title").innerText = langData.srv3Title;
+            document.getElementById("srv-3-desc").innerText = langData.srv3Desc;
+        }
+    </script>
+</body>
+</html>
